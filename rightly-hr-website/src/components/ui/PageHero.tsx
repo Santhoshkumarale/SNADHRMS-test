@@ -1,5 +1,5 @@
 import AnimateOnScroll from '../animations/AnimateOnScroll'
-import HumanGuideCharacter from '../mascot/HumanGuideCharacter'
+import HRAssistantMascot from '../mascot/HRAssistantMascot'
 import { heroBackgrounds, type HeroVariant } from '../../data/heroConfig'
 
 interface PageHeroProps {
@@ -74,7 +74,7 @@ export default function PageHero({
                 )}
                 {showMascot && mascotVariant && (
                   <div className={`${heroImage ? 'absolute -bottom-6 -right-4' : 'mx-auto'} z-10`}>
-                    <HumanGuideCharacter
+                    <HRAssistantMascot
                       variant={mascotVariant}
                       category={mascotCategory}
                       size="module"

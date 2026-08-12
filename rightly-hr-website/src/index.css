@@ -499,42 +499,6 @@ html.custom-cursor-active * {
 }
 .mascot-bubble { animation: mascot-bubble-bounce 2.5s ease-in-out infinite; }
 
-/* ── Human guide characters (3D-style) ── */
-.human-guide-float { animation: mascot-float 4s ease-in-out infinite; }
-
-.human-guide-photo {
-  animation: human-guide-photo-breathe 4s ease-in-out infinite;
-}
-
-@keyframes human-guide-photo-breathe {
-  0%, 100% { transform: scale(1) translateY(0); }
-  50% { transform: scale(1.02) translateY(-6px); }
-}
-
-.human-guide-glow { animation: human-guide-glow-pulse 3.5s ease-in-out infinite; }
-
-@keyframes human-guide-glow-pulse {
-  0%, 100% { opacity: 0.45; transform: scale(1); }
-  50% { opacity: 0.75; transform: scale(1.08); }
-}
-
-.human-guide-bubble { animation: mascot-bubble-bounce 2.8s ease-in-out infinite; }
-
-@keyframes human-wave {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-16deg); }
-  75% { transform: rotate(10deg); }
-}
-.human-guide-wave-arm { animation: human-wave 2.2s ease-in-out infinite; transform-origin: 200px 190px; }
-
-.human-guide-eye-left, .human-guide-eye-right {
-  transform-origin: center;
-  animation: mascot-blink 4.5s ease-in-out infinite;
-}
-.human-guide-eye-right { animation-delay: 0.12s; }
-
-.human-guide-prop-float { animation: mascot-prop-float 3s ease-in-out infinite; }
-
 /* ── Module card accent animations ── */
 @keyframes module-accent-glow {
   0%, 100% { opacity: 0.45; transform: scale(1); }
@@ -621,9 +585,6 @@ html.custom-cursor-active * {
   }
   .heading-accent-line { width: 4rem; transition: none; }
   .section-orb-a, .section-orb-b, .cta-glow-pulse, .hero-badge-pop { animation: none; }
-  .human-guide-float, .human-guide-photo, .human-guide-glow,
-  .human-guide-bubble, .human-guide-wave-arm,
-  .human-guide-eye-left, .human-guide-eye-right, .human-guide-prop-float { animation: none; }
   .mascot-float, .mascot-eye-left, .mascot-eye-right, .mascot-wave-arm,
   .mascot-antenna-blink, .mascot-glow-pulse, .mascot-prop-float,
   .mascot-sparkle, .mascot-bubble,

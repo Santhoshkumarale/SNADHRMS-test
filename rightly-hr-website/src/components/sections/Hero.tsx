@@ -4,7 +4,7 @@ import FloatingOrbs from '../animations/FloatingOrbs'
 import AnimatedCounter from '../animations/AnimatedCounter'
 import AnimatedProgress from '../animations/AnimatedProgress'
 import Logo from '../ui/Logo'
-import HumanGuideCharacter from '../mascot/HumanGuideCharacter'
+import HRAssistantMascot from '../mascot/HRAssistantMascot'
 
 export default function Hero() {
   return (
@@ -42,7 +42,7 @@ export default function Hero() {
             <div className="absolute -inset-4 bg-gradient-to-r from-primary-400/20 via-violet-400/20 to-teal-400/20 rounded-3xl blur-2xl" aria-hidden="true" />
             <DashboardPreview />
             <div className="absolute -bottom-6 -left-8 lg:-left-14 z-10 hidden sm:block">
-              <HumanGuideCharacter variant="default" size="hero" showBubble />
+              <HRAssistantMascot variant="default" size="hero" showBubble />
             </div>
           </div>
         </div>

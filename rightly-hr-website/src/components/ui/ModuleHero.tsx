@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import type { LucideIcon } from 'lucide-react'
 import AnimateOnScroll from '../animations/AnimateOnScroll'
 import Button from './Button'
-import HumanGuideCharacter from '../mascot/HumanGuideCharacter'
+import HRAssistantMascot from '../mascot/HRAssistantMascot'
 import ModuleSceneCharacter from '../animations/ModuleSceneCharacter'
 import { isFeaturedModule } from '../../data/featuredModules'
 import { getCategoryTheme } from '../../data/categoryColors'
@@ -80,7 +80,7 @@ export default function ModuleHero({ moduleId, category, moduleName, overview, s
               </div>
               <div className="absolute -bottom-2 -right-2 z-10">
                 {showMascot ? (
-                  <HumanGuideCharacter variant={moduleId} category={category} size="module" showBubble />
+                  <HRAssistantMascot variant={moduleId} category={category} size="module" showBubble />
                 ) : (
                   <ModuleSceneCharacter category={category} moduleName={moduleName} />
                 )}
@@ -90,7 +90,7 @@ export default function ModuleHero({ moduleId, category, moduleName, overview, s
 
           <AnimateOnScroll variant="fade-up" delay={350} className="lg:hidden flex justify-center pt-4">
             {showMascot ? (
-              <HumanGuideCharacter variant={moduleId} category={category} size="compact" showBubble />
+              <HRAssistantMascot variant={moduleId} category={category} size="compact" showBubble />
             ) : (
               <ModuleSceneCharacter category={category} moduleName={moduleName} />
             )}
