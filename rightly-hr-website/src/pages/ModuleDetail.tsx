@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import AnimateOnScroll from '../components/animations/AnimateOnScroll'
 import ModuleHero from '../components/ui/ModuleHero'
 import CTASection from '../components/ui/CTASection'
-import HRAssistantMascot from '../components/mascot/HRAssistantMascot'
+import ModuleCardAccent from '../components/animations/ModuleCardAccent'
 import { parseWorkflow, getRelatedModules } from '../data/moduleDetails'
 import { getCategoryTheme, categoryCardIcon, categoryCardAccent } from '../data/categoryColors'
 import type { Module } from '../data/modules'
@@ -114,9 +114,7 @@ export default function ModuleDetailView({ module }: ModuleDetailViewProps) {
                 return (
                   <AnimateOnScroll key={rel.id} variant="fade-up" delay={i * 100}>
                     <Link to={`/modules/${rel.id}`} className="card-glow block bg-white rounded-2xl p-6 border border-slate-100 group relative overflow-hidden">
-                      <div className="absolute top-2 right-2 pointer-events-none">
-                        <HRAssistantMascot variant={rel.id} category={rel.category} size="mini" />
-                      </div>
+                      <ModuleCardAccent category={rel.category} />
                       <div className={`w-11 h-11 ${iconBg} rounded-xl flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform shadow-md`}>
                         <RelIcon className="w-5 h-5" />
                       </div>

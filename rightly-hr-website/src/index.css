@@ -440,10 +440,91 @@ html.custom-cursor-active * {
 }
 .mascot-bubble { animation: mascot-bubble-bounce 2.5s ease-in-out infinite; }
 
+/* ── Module card accent animations ── */
+@keyframes module-accent-glow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.08); }
+}
+.module-accent-glow { animation: module-accent-glow 4s ease-in-out infinite; }
+
+@keyframes module-accent-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.module-accent-orbit { animation: module-accent-orbit 12s linear infinite; transform-origin: center; }
+
+@keyframes module-accent-dot {
+  0%, 100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.9; }
+  50% { transform: translateX(-50%) translateY(-6px) scale(1.2); opacity: 1; }
+}
+.module-accent-dot { animation: module-accent-dot 2.5s ease-in-out infinite; }
+.module-accent-dot-delay { animation: module-accent-dot 2.5s ease-in-out infinite 0.4s; }
+.module-accent-dot-delay-2 { animation: module-accent-dot 2.5s ease-in-out infinite 0.8s; }
+
+/* ── Module scene character animations ── */
+@keyframes module-scene-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.module-scene-float { animation: module-scene-float 3.5s ease-in-out infinite; }
+
+@keyframes module-scene-pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+.module-scene-pulse { transform-origin: center; animation: module-scene-pulse 3s ease-in-out infinite; }
+
+@keyframes module-scene-orbit-ring {
+  from { transform: rotate(0deg); transform-origin: 100px 100px; }
+  to { transform: rotate(360deg); transform-origin: 100px 100px; }
+}
+.module-scene-orbit-ring { animation: module-scene-orbit-ring 18s linear infinite; }
+
+@keyframes module-scene-bubble {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+.module-scene-bubble { animation: module-scene-bubble 2.8s ease-in-out infinite; }
+
+@keyframes module-scene-core {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.module-scene-core { transform-origin: center; animation: module-scene-core 2.5s ease-in-out infinite; }
+
+@keyframes module-scene-node {
+  0%, 100% { transform: translateY(0); opacity: 0.85; }
+  50% { transform: translateY(-8px); opacity: 1; }
+}
+.module-scene-node { animation: module-scene-node 2.2s ease-in-out infinite; }
+.module-scene-node-delay { animation: module-scene-node 2.2s ease-in-out infinite 0.35s; }
+.module-scene-node-delay-2 { animation: module-scene-node 2.2s ease-in-out infinite 0.7s; }
+
+@keyframes module-scene-chart-line {
+  0% { stroke-dashoffset: 120; opacity: 0.5; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.module-scene-chart-line { stroke-dasharray: 120; animation: module-scene-chart-line 2.5s ease-out infinite alternate; }
+
+@keyframes module-scene-bar-rise {
+  0%, 100% { transform: scaleY(0.85); transform-origin: bottom; }
+  50% { transform: scaleY(1.08); transform-origin: bottom; }
+}
+.module-scene-bar { animation: module-scene-bar-rise 2s ease-in-out infinite; }
+.module-scene-bar-delay { animation: module-scene-bar-rise 2s ease-in-out infinite 0.25s; }
+.module-scene-bar-delay-2 { animation: module-scene-bar-rise 2s ease-in-out infinite 0.5s; }
+
 @media (prefers-reduced-motion: reduce) {
   .mascot-float, .mascot-eye-left, .mascot-eye-right, .mascot-wave-arm,
   .mascot-antenna-blink, .mascot-glow-pulse, .mascot-prop-float,
-  .mascot-sparkle, .mascot-bubble { animation: none; }
+  .mascot-sparkle, .mascot-bubble,
+  .module-accent-glow, .module-accent-orbit, .module-accent-dot,
+  .module-accent-dot-delay, .module-accent-dot-delay-2,
+  .module-scene-float, .module-scene-pulse, .module-scene-orbit-ring,
+  .module-scene-bubble, .module-scene-core, .module-scene-node,
+  .module-scene-node-delay, .module-scene-node-delay-2,
+  .module-scene-chart-line, .module-scene-bar, .module-scene-bar-delay,
+  .module-scene-bar-delay-2 { animation: none; }
 }
 
 /* ── AI Section (globe hero + capability cards) ── */

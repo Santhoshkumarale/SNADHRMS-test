@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import DemoForm from '../components/ui/DemoForm'
 import PageHero from '../components/ui/PageHero'
 import AnimateOnScroll from '../components/animations/AnimateOnScroll'
-import HRAssistantMascot from '../components/mascot/HRAssistantMascot'
 import { pageHeroes } from '../data/heroConfig'
 import { CheckCircle } from 'lucide-react'
 
@@ -38,12 +37,9 @@ export default function RequestDemo() {
           <div className="grid lg:grid-cols-2 gap-12">
             <div>
               <AnimateOnScroll variant="fade-right">
-                <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-8">
-                  <HRAssistantMascot variant="demo" size="compact" showBubble />
-                  <div>
-                    <h2 className="text-2xl font-bold text-gray-900 mb-4">What to Expect</h2>
-                    <p className="text-gray-600">Schedule a demo to explore how Rightly HR can transform your HR operations.</p>
-                  </div>
+                <div className="mb-8">
+                  <h2 className="text-2xl font-bold text-gray-900 mb-4">What to Expect</h2>
+                  <p className="text-gray-600">Schedule a demo to explore how Rightly HR can transform your HR operations.</p>
                 </div>
               </AnimateOnScroll>
               <ul className="space-y-4">
@@ -58,10 +54,7 @@ export default function RequestDemo() {
               </ul>
             </div>
             <AnimateOnScroll variant="fade-left">
-              <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 relative overflow-hidden">
-                <div className="absolute -top-2 -right-2 hidden sm:block pointer-events-none">
-                  <HRAssistantMascot variant="demo" size="mini" />
-                </div>
+              <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
                 <h3 className="text-xl font-semibold text-gray-900 mb-6">Schedule Your Demo</h3>
                 <DemoForm />
               </div>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import AnimateOnScroll from '../animations/AnimateOnScroll'
-import HRAssistantMascot from '../mascot/HRAssistantMascot'
+import ModuleCardAccent from '../animations/ModuleCardAccent'
 import { categoryCardBadge, categoryCardIcon, categoryCardAccent, categoryCardDot } from '../../data/categoryColors'
 
 interface FeatureCardProps {
@@ -56,9 +56,7 @@ export function ModuleCard({ moduleId, name, description, category, icon, featur
   return (
     <AnimateOnScroll variant="fade-up" delay={delay}>
       <Link to={`/modules/${moduleId}`} className="card-glow block bg-white rounded-2xl p-6 shadow-sm border border-slate-100/80 h-full group relative overflow-hidden">
-        <div className="absolute top-3 right-3 pointer-events-none opacity-80 group-hover:opacity-100 transition-opacity">
-          <HRAssistantMascot variant={moduleId} category={category} size="mini" />
-        </div>
+        <ModuleCardAccent category={category} />
         <span className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border mb-4 ${badge}`}>
           {category}
         </span>

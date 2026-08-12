@@ -3,7 +3,6 @@ import { Mail, Phone, MapPin } from 'lucide-react'
 import ContactForm from '../components/ui/ContactForm'
 import PageHero from '../components/ui/PageHero'
 import AnimateOnScroll from '../components/animations/AnimateOnScroll'
-import HRAssistantMascot from '../components/mascot/HRAssistantMascot'
 import { pageHeroes } from '../data/heroConfig'
 
 export default function Contact() {
@@ -30,12 +29,9 @@ export default function Contact() {
           <div className="grid lg:grid-cols-3 gap-12">
             <div className="space-y-8">
               <AnimateOnScroll variant="fade-right">
-                <div className="flex flex-col sm:flex-row lg:flex-col items-center sm:items-start gap-6">
-                  <HRAssistantMascot variant="contact" size="compact" showBubble />
-                  <div>
-                    <h2 className="text-2xl font-bold text-gray-900 mb-4">We&apos;d Love to Hear From You</h2>
-                    <p className="text-gray-600">Whether you have questions about features, pricing, or need a demo, our team is ready to help.</p>
-                  </div>
+                <div>
+                  <h2 className="text-2xl font-bold text-gray-900 mb-4">We&apos;d Love to Hear From You</h2>
+                  <p className="text-gray-600">Whether you have questions about features, pricing, or need a demo, our team is ready to help.</p>
                 </div>
               </AnimateOnScroll>
               <div className="space-y-4">
@@ -44,10 +40,7 @@ export default function Contact() {
                 <ContactInfo icon={<MapPin className="w-5 h-5" />} label="Office" value="Enterprise Business Center" />
               </div>
             </div>
-            <div className="lg:col-span-2 bg-white rounded-2xl p-8 shadow-sm border border-gray-100 relative overflow-hidden">
-              <div className="absolute bottom-4 right-4 hidden md:block pointer-events-none opacity-90">
-                <HRAssistantMascot variant="contact" size="mini" />
-              </div>
+            <div className="lg:col-span-2 bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
               <h3 className="text-xl font-semibold text-gray-900 mb-6">Send Us a Message</h3>
               <ContactForm />
             </div>

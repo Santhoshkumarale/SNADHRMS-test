@@ -3,6 +3,8 @@ import type { LucideIcon } from 'lucide-react'
 import AnimateOnScroll from '../animations/AnimateOnScroll'
 import Button from './Button'
 import HRAssistantMascot from '../mascot/HRAssistantMascot'
+import ModuleSceneCharacter from '../animations/ModuleSceneCharacter'
+import { isFeaturedModule } from '../../data/featuredModules'
 import { getCategoryTheme } from '../../data/categoryColors'
 
 interface ModuleHeroProps {
@@ -16,6 +18,7 @@ interface ModuleHeroProps {
 
 export default function ModuleHero({ moduleId, category, moduleName, overview, stats, icon: Icon }: ModuleHeroProps) {
   const theme = getCategoryTheme(category)
+  const showMascot = isFeaturedModule(moduleId)
 
   return (
     <section className={`relative overflow-hidden ${theme.heroBg} text-white`}>
@@ -76,13 +79,21 @@ export default function ModuleHero({ moduleId, category, moduleName, overview, s
                 />
               </div>
               <div className="absolute -bottom-2 -right-2 z-10">
-                <HRAssistantMascot variant={moduleId} category={category} size="module" showBubble />
+                {showMascot ? (
+                  <HRAssistantMascot variant={moduleId} category={category} size="module" showBubble />
+                ) : (
+                  <ModuleSceneCharacter category={category} moduleName={moduleName} />
+                )}
               </div>
             </div>
           </AnimateOnScroll>
 
           <AnimateOnScroll variant="fade-up" delay={350} className="lg:hidden flex justify-center pt-4">
-            <HRAssistantMascot variant={moduleId} category={category} size="compact" showBubble />
+            {showMascot ? (
+              <HRAssistantMascot variant={moduleId} category={category} size="compact" showBubble />
+            ) : (
+              <ModuleSceneCharacter category={category} moduleName={moduleName} />
+            )}
           </AnimateOnScroll>
         </div>
       </div>
