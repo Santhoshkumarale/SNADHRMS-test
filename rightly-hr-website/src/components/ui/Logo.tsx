@@ -1,3 +1,5 @@
+import { publicUrl } from '../../utils/publicUrl'
+
 interface LogoProps {
   className?: string
   height?: number
@@ -6,7 +8,7 @@ interface LogoProps {
 export default function Logo({ className = '', height = 36 }: LogoProps) {
   return (
     <img
-      src="/logo/rightlyhr-logo.png"
+      src={publicUrl('/logo/rightlyhr-logo.png')}
       alt="Rightly HR"
       height={height}
       className={`h-auto w-auto object-contain ${className}`}

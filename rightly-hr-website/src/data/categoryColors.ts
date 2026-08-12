@@ -1,4 +1,5 @@
 import { moduleCategories } from './modules'
+import { publicUrl } from '../utils/publicUrl'
 
 /** Full Tailwind class strings — must NOT be built via string concatenation (Tailwind purge). */
 
@@ -20,7 +21,7 @@ export const categoryThemes: Record<string, CategoryTheme> = {
     barBg: 'bg-gradient-to-r from-blue-500 to-cyan-400',
     badge: 'bg-blue-500/20 text-blue-100 border-blue-300/30',
     accent: 'text-blue-600',
-    heroImage: '/hero/hero-core-hr.svg',
+    heroImage: publicUrl('/hero/hero-core-hr.svg'),
   },
   'Talent Acquisition': {
     heroBg: 'bg-gradient-to-br from-[#4c1d95] via-[#6b21a8] to-[#a21caf]',
@@ -29,7 +30,7 @@ export const categoryThemes: Record<string, CategoryTheme> = {
     barBg: 'bg-gradient-to-r from-violet-500 to-fuchsia-400',
     badge: 'bg-violet-500/20 text-violet-100 border-violet-300/30',
     accent: 'text-violet-600',
-    heroImage: '/hero/hero-talent.svg',
+    heroImage: publicUrl('/hero/hero-talent.svg'),
   },
   'Workforce Management': {
     heroBg: 'bg-gradient-to-br from-[#065f46] via-[#0f766e] to-[#0891b2]',
@@ -38,7 +39,7 @@ export const categoryThemes: Record<string, CategoryTheme> = {
     barBg: 'bg-gradient-to-r from-emerald-500 to-teal-400',
     badge: 'bg-emerald-500/20 text-emerald-100 border-emerald-300/30',
     accent: 'text-emerald-600',
-    heroImage: '/hero/hero-workforce.svg',
+    heroImage: publicUrl('/hero/hero-workforce.svg'),
   },
   'Performance & Growth': {
     heroBg: 'bg-gradient-to-br from-[#b45309] via-[#c2410c] to-[#e11d48]',
@@ -47,7 +48,7 @@ export const categoryThemes: Record<string, CategoryTheme> = {
     barBg: 'bg-gradient-to-r from-amber-500 to-orange-400',
     badge: 'bg-amber-500/20 text-amber-100 border-amber-300/30',
     accent: 'text-amber-600',
-    heroImage: '/hero/hero-performance.svg',
+    heroImage: publicUrl('/hero/hero-performance.svg'),
   },
   'Employee Lifecycle': {
     heroBg: 'bg-gradient-to-br from-[#be123c] via-[#db2777] to-[#e11d48]',
@@ -56,7 +57,7 @@ export const categoryThemes: Record<string, CategoryTheme> = {
     barBg: 'bg-gradient-to-r from-rose-500 to-pink-400',
     badge: 'bg-rose-500/20 text-rose-100 border-rose-300/30',
     accent: 'text-rose-600',
-    heroImage: '/hero/hero-lifecycle.svg',
+    heroImage: publicUrl('/hero/hero-lifecycle.svg'),
   },
   'Intelligence & Insights': {
     heroBg: 'bg-gradient-to-br from-[#312e81] via-[#1e3a8a] to-[#5b21b6]',
@@ -65,7 +66,7 @@ export const categoryThemes: Record<string, CategoryTheme> = {
     barBg: 'bg-gradient-to-r from-indigo-500 to-violet-400',
     badge: 'bg-indigo-500/20 text-indigo-100 border-indigo-300/30',
     accent: 'text-indigo-600',
-    heroImage: '/hero/hero-insights.svg',
+    heroImage: publicUrl('/hero/hero-insights.svg'),
   },
 }
 

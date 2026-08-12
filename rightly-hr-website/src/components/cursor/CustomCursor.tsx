@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-const LOGO_SRC = '/logo/rightlyhr-logo.png'
+import { publicUrl } from '../../utils/publicUrl'
+
+const LOGO_SRC = publicUrl('/logo/rightlyhr-logo.png')
 
 const INTERACTIVE_SELECTOR =
   'a, button, [role="button"], input, textarea, select, label, summary, [href], .cursor-pointer, [type="submit"], [type="button"]'

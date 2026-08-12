@@ -1,3 +1,5 @@
+import { publicUrl } from '../utils/publicUrl'
+
 export type HeroVariant = 'brand' | 'violet' | 'emerald' | 'amber' | 'dark' | 'teal'
 
 export interface HeroConfig {
@@ -16,11 +18,11 @@ export const heroBackgrounds: Record<HeroVariant, string> = {
 }
 
 export const pageHeroes: Record<string, HeroConfig> = {
-  modules: { variant: 'brand', image: '/hero/hero-modules.svg', imageAlt: 'HRMS modules dashboard illustration' },
-  about: { variant: 'violet', image: '/hero/hero-about.svg', imageAlt: 'About Rightly HR team illustration' },
-  features: { variant: 'emerald', image: '/hero/hero-features.svg', imageAlt: 'Platform features illustration' },
-  benefits: { variant: 'amber', image: '/hero/hero-benefits.svg', imageAlt: 'HR benefits illustration' },
-  contact: { variant: 'teal', image: '/hero/hero-contact.svg', imageAlt: 'Contact us illustration' },
-  demo: { variant: 'violet', image: '/hero/hero-demo.svg', imageAlt: 'Request a demo illustration' },
-  mobileApp: { variant: 'dark', image: '/hero/hero-mobile-app.svg', imageAlt: 'Rightly HR mobile app illustration' },
+  modules: { variant: 'brand', image: publicUrl('/hero/hero-modules.svg'), imageAlt: 'HRMS modules dashboard illustration' },
+  about: { variant: 'violet', image: publicUrl('/hero/hero-about.svg'), imageAlt: 'About Rightly HR team illustration' },
+  features: { variant: 'emerald', image: publicUrl('/hero/hero-features.svg'), imageAlt: 'Platform features illustration' },
+  benefits: { variant: 'amber', image: publicUrl('/hero/hero-benefits.svg'), imageAlt: 'HR benefits illustration' },
+  contact: { variant: 'teal', image: publicUrl('/hero/hero-contact.svg'), imageAlt: 'Contact us illustration' },
+  demo: { variant: 'violet', image: publicUrl('/hero/hero-demo.svg'), imageAlt: 'Request a demo illustration' },
+  mobileApp: { variant: 'dark', image: publicUrl('/hero/hero-mobile-app.svg'), imageAlt: 'Rightly HR mobile app illustration' },
 }

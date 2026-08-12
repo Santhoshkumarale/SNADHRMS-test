@@ -50,10 +50,10 @@ body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
 }
 
-/* ── Custom branded cursor ── */
+/* ── Custom branded cursor (URLs set in main.tsx for deploy base path) ── */
 :root {
-  --cursor-default: url('/cursor/cursor-default.svg') 6 12, auto;
-  --cursor-pointer: url('/cursor/cursor-pointer.svg') 6 12, pointer;
+  --cursor-default: auto;
+  --cursor-pointer: pointer;
 }
 
 html.native-cursor,
