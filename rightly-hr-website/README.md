@@ -20,7 +20,20 @@ npm run dev
 
 Open [http://localhost:5173](http://localhost:5173) in your browser.
 
-## Pages
+## Live Demo
+
+After GitHub Pages is enabled (Settings → Pages → Source: **GitHub Actions**), the public demo is:
+
+**https://santhoshkumarale.github.io/SNADHRMS-test/**
+
+Example pages:
+
+- Home: https://santhoshkumarale.github.io/SNADHRMS-test/
+- Modules: https://santhoshkumarale.github.io/SNADHRMS-test/modules
+- Request Demo: https://santhoshkumarale.github.io/SNADHRMS-test/request-demo
+
+Pushes to `feature/rightly-hr-website` or `master` that touch `rightly-hr-website/` trigger an automatic deploy.
+
 
 | Page | Route |
 |------|-------|

@@ -10,9 +10,11 @@ import Contact from './pages/Contact'
 import RequestDemo from './pages/RequestDemo'
 import MobileApp from './pages/MobileApp'
 
+const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '')
+
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={routerBasename || undefined}>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
