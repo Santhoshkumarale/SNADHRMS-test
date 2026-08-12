@@ -14,14 +14,14 @@
   <!-- Benefit cards 2x2 -->
   <rect x="100" y="85" width="170" height="110" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-opacity="0.25"/>
   <rect x="115" y="100" width="36" height="36" rx="10" fill="url(#b2)"/>
-  <text x="133" y="124" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="18" font-weight="800"></text>
+  <text x="133" y="124" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="18" font-weight="800">&#10003;</text>
   <rect x="160" y="105" width="90" height="8" rx="4" fill="#92400e" fill-opacity="0.4"/>
   <rect x="160" y="120" width="70" height="5" rx="2" fill="#94a3b8"/>
   <rect x="115" y="145" width="140" height="4" rx="2" fill="#fde68a"/>
   <rect x="115" y="155" width="120" height="4" rx="2" fill="#fde68a"/>
   <rect x="290" y="85" width="170" height="110" rx="14" fill="#ecfdf5" stroke="#10b981" stroke-opacity="0.25"/>
   <rect x="305" y="100" width="36" height="36" rx="10" fill="#10b981"/>
-  <text x="323" y="124" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="18" font-weight="800"></text>
+  <text x="323" y="124" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="18" font-weight="800">&#10003;</text>
   <rect x="100" y="210" width="170" height="110" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-opacity="0.25"/>
   <rect x="115" y="225" width="36" height="36" rx="10" fill="#2563eb"/>
   <rect x="290" y="210" width="170" height="110" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-opacity="0.25"/>
