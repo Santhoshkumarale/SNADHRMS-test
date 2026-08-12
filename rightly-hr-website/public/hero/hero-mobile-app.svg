@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="560" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#312e81" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0891b2" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="180" y1="60" x2="380" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1e3a8a"/>
+      <stop offset="1" stop-color="#5b21b6"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="420" rx="24" fill="url(#bg)"/>
+  <rect x="190" y="40" width="180" height="340" rx="28" fill="#0f172a" stroke="#334155" stroke-width="3"/>
+  <rect x="200" y="70" width="160" height="280" rx="12" fill="url(#screen)"/>
+  <rect x="250" y="52" width="60" height="8" rx="4" fill="#334155"/>
+  <rect x="215" y="95" width="90" height="10" rx="5" fill="white" fill-opacity="0.9"/>
+  <rect x="215" y="115" width="60" height="8" rx="4" fill="white" fill-opacity="0.4"/>
+  <rect x="215" y="145" width="65" height="48" rx="10" fill="white" fill-opacity="0.15"/>
+  <rect x="290" y="145" width="65" height="48" rx="10" fill="white" fill-opacity="0.15"/>
+  <rect x="215" y="210" width="140" height="36" rx="8" fill="white" fill-opacity="0.12"/>
+  <rect x="215" y="255" width="140" height="36" rx="8" fill="white" fill-opacity="0.12"/>
+  <rect x="215" y="300" width="140" height="36" rx="8" fill="white" fill-opacity="0.12"/>
+  <circle cx="120" cy="120" r="36" fill="#2563eb" fill-opacity="0.15" stroke="#2563eb" stroke-opacity="0.35"/>
+  <path d="M108 120 L116 128 L132 112" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="400" y="180" width="120" height="44" rx="10" fill="white" fill-opacity="0.9"/>
+  <text x="460" y="207" text-anchor="middle" fill="#1e3a8a" font-family="Inter, sans-serif" font-size="11" font-weight="700">RIGHTLY HR</text>
+</svg>
