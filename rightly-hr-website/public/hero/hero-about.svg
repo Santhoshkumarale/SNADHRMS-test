@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" fill="none">
+  <defs>
+    <linearGradient id="ab1" x1="0" y1="0" x2="560" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6d28d9" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#a21caf" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="ab2" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7c3aed"/>
+      <stop offset="1" stop-color="#c026d3"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="420" rx="24" fill="url(#ab1)"/>
+  <rect x="80" y="60" width="400" height="300" rx="20" fill="white" fill-opacity="0.92" stroke="white" stroke-opacity="0.4"/>
+  <!-- Vision/Mission cards -->
+  <rect x="110" y="90" width="160" height="120" rx="12" fill="#ede9fe"/>
+  <circle cx="140" cy="120" r="20" fill="url(#ab2)"/>
+  <rect x="170" y="110" width="80" height="8" rx="4" fill="#5b21b6" fill-opacity="0.5"/>
+  <rect x="170" y="125" width="60" height="5" rx="2" fill="#94a3b8"/>
+  <rect x="120" y="155" width="130" height="4" rx="2" fill="#c4b5fd"/>
+  <rect x="120" y="165" width="110" height="4" rx="2" fill="#c4b5fd"/>
+  <rect x="290" y="90" width="160" height="120" rx="12" fill="#fce7f3"/>
+  <circle cx="320" cy="120" r="20" fill="#ec4899"/>
+  <rect x="350" y="110" width="80" height="8" rx="4" fill="#9d174d" fill-opacity="0.5"/>
+  <rect x="350" y="125" width="60" height="5" rx="2" fill="#94a3b8"/>
+  <!-- Team avatars -->
+  <circle cx="160" cy="280" r="28" fill="#2563eb"/>
+  <circle cx="220" cy="280" r="28" fill="#8b5cf6"/>
+  <circle cx="280" cy="280" r="28" fill="#10b981"/>
+  <circle cx="340" cy="280" r="28" fill="#f59e0b"/>
+  <circle cx="400" cy="280" r="28" fill="#ec4899"/>
+  <rect x="130" y="325" width="300" height="8" rx="4" fill="#e2e8f0"/>
+  <rect x="180" y="340" width="200" height="6" rx="3" fill="#f1f5f9"/>
+</svg>

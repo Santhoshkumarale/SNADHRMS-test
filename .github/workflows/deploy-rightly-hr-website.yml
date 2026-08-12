@@ -1,0 +1,54 @@
+name: Deploy Rightly HR Website
+
+on:
+  push:
+    branches:
+      - feature/rightly-hr-website
+      - master
+    paths:
+      - 'rightly-hr-website/**'
+      - '.github/workflows/deploy-rightly-hr-website.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: rightly-hr-website/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+        working-directory: rightly-hr-website
+
+      - name: Build site
+        run: npm run build
+        working-directory: rightly-hr-website
+        env:
+          VITE_BASE_PATH: /SNADHRMS-test/
+
+      - name: Add SPA fallback for client-side routing
+        run: cp dist/index.html dist/404.html
+        working-directory: rightly-hr-website
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: rightly-hr-website/dist
+          publish_branch: gh-pages
+          commit_message: 'Deploy Rightly HR website'
