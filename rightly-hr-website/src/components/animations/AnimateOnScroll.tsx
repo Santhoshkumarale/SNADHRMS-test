@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useInView } from '../../hooks/useInView'
 
-type AnimationVariant = 'fade-up' | 'fade-down' | 'fade-left' | 'fade-right' | 'scale' | 'fade'
+type AnimationVariant = 'fade-up' | 'fade-down' | 'fade-left' | 'fade-right' | 'scale' | 'fade' | 'blur-up' | 'zoom-in'
 
 interface AnimateOnScrollProps {
   children: ReactNode
@@ -9,6 +9,7 @@ interface AnimateOnScrollProps {
   delay?: number
   duration?: number
   className?: string
+  once?: boolean
 }
 
 const variantClasses: Record<AnimationVariant, string> = {
@@ -18,6 +19,8 @@ const variantClasses: Record<AnimationVariant, string> = {
   'fade-right': 'animate-on-scroll-right',
   scale: 'animate-on-scroll-scale',
   fade: 'animate-on-scroll-fade',
+  'blur-up': 'animate-on-scroll-blur',
+  'zoom-in': 'animate-on-scroll-zoom',
 }
 
 export default function AnimateOnScroll({
@@ -26,8 +29,9 @@ export default function AnimateOnScroll({
   delay = 0,
   duration = 700,
   className = '',
+  once = true,
 }: AnimateOnScrollProps) {
-  const { ref, inView } = useInView<HTMLDivElement>()
+  const { ref, inView } = useInView<HTMLDivElement>({ triggerOnce: once })
 
   return (
     <div

@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import DemoForm from '../components/ui/DemoForm'
 import PageHero from '../components/ui/PageHero'
 import AnimateOnScroll from '../components/animations/AnimateOnScroll'
+import SectionBackdrop from '../components/animations/SectionBackdrop'
 import { pageHeroes } from '../data/heroConfig'
 import { CheckCircle } from 'lucide-react'
 
@@ -32,8 +33,9 @@ export default function RequestDemo() {
         showMascotBubble
       />
 
-      <section className="py-24 bg-surface-cool">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 bg-surface-cool relative overflow-hidden">
+        <SectionBackdrop variant="violet" />
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
             <div>
               <AnimateOnScroll variant="fade-right">
@@ -53,8 +55,8 @@ export default function RequestDemo() {
                 ))}
               </ul>
             </div>
-            <AnimateOnScroll variant="fade-left">
-              <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+            <AnimateOnScroll variant="fade-left" delay={100}>
+              <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 card-glow h-full">
                 <h3 className="text-xl font-semibold text-gray-900 mb-6">Schedule Your Demo</h3>
                 <DemoForm />
               </div>

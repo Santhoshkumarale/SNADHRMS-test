@@ -41,13 +41,13 @@ export default function PageHero({
         <div className={`grid gap-12 items-center ${hasVisual ? 'lg:grid-cols-2' : ''}`}>
           <div className={hasVisual ? 'text-center lg:text-left' : 'text-center max-w-4xl mx-auto'}>
             {badge && (
-              <AnimateOnScroll variant="fade-up">
-                <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-sm font-semibold mb-6 backdrop-blur-sm">
+              <AnimateOnScroll variant="zoom-in">
+                <span className="inline-block px-4 py-1.5 rounded-full bg-white/15 border border-white/25 text-sm font-semibold mb-6 backdrop-blur-sm hero-badge-pop">
                   {badge}
                 </span>
               </AnimateOnScroll>
             )}
-            <AnimateOnScroll variant="fade-up" delay={badge ? 100 : 0}>
+            <AnimateOnScroll variant="blur-up" delay={badge ? 100 : 0}>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-5 tracking-tight leading-tight drop-shadow-sm">
                 {title}
               </h1>

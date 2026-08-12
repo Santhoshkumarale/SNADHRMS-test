@@ -4,6 +4,7 @@ import AnimateOnScroll from '../components/animations/AnimateOnScroll'
 import ModuleHero from '../components/ui/ModuleHero'
 import CTASection from '../components/ui/CTASection'
 import ModuleCardAccent from '../components/animations/ModuleCardAccent'
+import SectionBackdrop from '../components/animations/SectionBackdrop'
 import { parseWorkflow, getRelatedModules } from '../data/moduleDetails'
 import { getCategoryTheme, categoryCardIcon, categoryCardAccent } from '../data/categoryColors'
 import type { Module } from '../data/modules'
@@ -33,8 +34,9 @@ export default function ModuleDetailView({ module }: ModuleDetailViewProps) {
         icon={module.icon}
       />
 
-      <section className={`py-24 ${theme.featuresBg}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className={`py-24 ${theme.featuresBg} relative overflow-hidden`}>
+        <SectionBackdrop variant="cool" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimateOnScroll variant="fade-up" className="text-center mb-14">
             <h2 className="text-3xl font-extrabold text-slate-900 mb-4">Key Features</h2>
             <p className="text-slate-600 max-w-2xl mx-auto">Everything you need to manage {module.name.toLowerCase()} efficiently.</p>
@@ -42,7 +44,7 @@ export default function ModuleDetailView({ module }: ModuleDetailViewProps) {
           </AnimateOnScroll>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {module.features.map((feature, i) => (
-              <AnimateOnScroll key={feature} variant="fade-up" delay={i * 60}>
+              <AnimateOnScroll key={feature} variant="zoom-in" delay={i * 60}>
                 <div className="card-glow flex items-start gap-4 p-5 bg-white rounded-2xl border border-slate-100 shadow-sm h-full">
                   <div className={`w-10 h-10 ${theme.iconBg} rounded-xl flex items-center justify-center shrink-0 shadow-sm`}>
                     <CheckCircle2 className="w-5 h-5 text-white" />
@@ -67,8 +69,9 @@ export default function ModuleDetailView({ module }: ModuleDetailViewProps) {
         </section>
       )}
 
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 bg-slate-50 relative overflow-hidden">
+        <SectionBackdrop variant="warm" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
             <AnimateOnScroll variant="fade-right">
               <h2 className="text-3xl font-extrabold text-slate-900 mb-8">Why It Matters</h2>

@@ -13,6 +13,7 @@ import PageHero from '../components/ui/PageHero'
 import SectionHeading from '../components/ui/SectionHeading'
 import CTASection from '../components/ui/CTASection'
 import AnimateOnScroll from '../components/animations/AnimateOnScroll'
+import SectionBackdrop from '../components/animations/SectionBackdrop'
 import MobileAppPreview from '../components/sections/MobileAppPreview'
 import { pageHeroes } from '../data/heroConfig'
 import {
@@ -60,26 +61,32 @@ export default function MobileApp() {
                 subtitle="Give your team a secure mobile experience synced with the same Rightly HR platform used on the web."
               />
               <div className="grid grid-cols-2 gap-4 mb-8">
-                {mobileAppStats.map((stat) => (
-                  <div key={stat.label} className="rounded-2xl border border-slate-100 bg-slate-50 p-4 text-center">
-                    <p className="text-2xl font-extrabold text-primary-700">{stat.value}</p>
-                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mt-1">{stat.label}</p>
-                  </div>
+                {mobileAppStats.map((stat, i) => (
+                  <AnimateOnScroll key={stat.label} variant="zoom-in" delay={i * 70}>
+                    <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4 text-center card-glow">
+                      <p className="text-2xl font-extrabold text-primary-700">{stat.value}</p>
+                      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mt-1">{stat.label}</p>
+                    </div>
+                  </AnimateOnScroll>
                 ))}
               </div>
               <ul className="space-y-3 mb-8">
-                {mobileHighlights.map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-slate-700">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                    <span className="font-medium">{item}</span>
-                  </li>
+                {mobileHighlights.map((item, i) => (
+                  <AnimateOnScroll key={item} variant="fade-right" delay={i * 60}>
+                    <li className="flex items-center gap-3 text-slate-700">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                      <span className="font-medium">{item}</span>
+                    </li>
+                  </AnimateOnScroll>
                 ))}
               </ul>
-              <div className="flex flex-wrap gap-3">
-                <StoreBadge label="App Store" sub="Download on the" />
-                <StoreBadge label="Google Play" sub="Get it on" />
-              </div>
-              <p className="text-xs text-slate-400 mt-4">Store links available on request during enterprise rollout.</p>
+              <AnimateOnScroll variant="fade-up" delay={200}>
+                <div className="flex flex-wrap gap-3">
+                  <StoreBadge label="App Store" sub="Download on the" />
+                  <StoreBadge label="Google Play" sub="Get it on" />
+                </div>
+                <p className="text-xs text-slate-400 mt-4">Store links available on request during enterprise rollout.</p>
+              </AnimateOnScroll>
             </AnimateOnScroll>
 
             <AnimateOnScroll variant="fade-left">
@@ -89,8 +96,9 @@ export default function MobileApp() {
         </div>
       </section>
 
-      <section className="py-24 bg-surface-cool">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 bg-surface-cool relative overflow-hidden">
+        <SectionBackdrop variant="violet" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title="Built for Employees & Managers"
             subtitle="Role-based mobile experiences that mirror your web HRMS permissions and workflows."
@@ -115,8 +123,9 @@ export default function MobileApp() {
         </div>
       </section>
 
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 bg-white relative overflow-hidden">
+        <SectionBackdrop variant="cool" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title="Secure & Synced with Your HRMS"
             subtitle="Mobile access backed by the same enterprise security model as the Rightly HR web platform."

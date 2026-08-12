@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
-import { BenefitCard } from '../components/ui/Cards'
 import PageHero from '../components/ui/PageHero'
+import { BenefitCard } from '../components/ui/Cards'
 import { pageHeroes } from '../data/heroConfig'
 import SectionHeading from '../components/ui/SectionHeading'
 import CTASection from '../components/ui/CTASection'
+import SectionBackdrop from '../components/animations/SectionBackdrop'
 import LifecycleSection from '../components/sections/LifecycleSection'
 import { benefits } from '../data/benefits'
 
@@ -25,8 +26,9 @@ export default function Benefits() {
         mascotVariant="benefits"
       />
 
-      <section id="why-rightly-hr" className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="why-rightly-hr" className="py-20 bg-white relative overflow-hidden">
+        <SectionBackdrop variant="warm" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title="Why Organizations Choose Rightly HR"
             subtitle="Centralize HR operations, reduce manual work, and empower your workforce with a unified platform."

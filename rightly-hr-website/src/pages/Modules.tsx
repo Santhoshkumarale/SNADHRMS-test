@@ -3,6 +3,7 @@ import PageHero from '../components/ui/PageHero'
 import { ModuleCard } from '../components/ui/Cards'
 import CTASection from '../components/ui/CTASection'
 import AnimateOnScroll from '../components/animations/AnimateOnScroll'
+import SectionBackdrop from '../components/animations/SectionBackdrop'
 import { modules, moduleCategories } from '../data/modules'
 import { categoryCardIcon } from '../data/categoryColors'
 import { pageHeroes } from '../data/heroConfig'
@@ -28,8 +29,9 @@ export default function ModulesPage() {
         showMascotBubble
       />
 
-      <section className="py-24 bg-surface-cool">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-24 bg-surface-cool relative overflow-hidden">
+        <SectionBackdrop variant="cool" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {moduleCategories.map((category, catIndex) => {
             const categoryModules = modules.filter((m) => m.category === category)
             if (categoryModules.length === 0) return null
