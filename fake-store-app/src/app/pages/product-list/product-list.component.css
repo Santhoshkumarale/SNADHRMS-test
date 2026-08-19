@@ -1,0 +1,42 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1.25rem;
+}
+
+.chip {
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.chip.low {
+  color: #2f6d4f;
+  border-color: #b7d7c6;
+}
+
+.chip.mid {
+  color: #b5811d;
+  border-color: #ead7a2;
+}
+
+.chip.high {
+  color: #a33b3b;
+  border-color: #ecc0c0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}

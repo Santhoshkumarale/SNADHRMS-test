@@ -1,0 +1,15 @@
+<header class="nav" *ngIf="isLoggedIn; else guestBar">
+  <a class="brand" routerLink="/products">Fake Store</a>
+  <nav class="links">
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+    <a routerLink="/add-product" routerLinkActive="active">Add Product</a>
+  </nav>
+  <button type="button" class="logout-btn" (click)="logout()">Logout</button>
+</header>
+
+<ng-template #guestBar>
+  <header class="nav guest">
+    <span class="brand">Fake Store</span>
+    <span class="hint">Sign in to browse the catalog</span>
+  </header>
+</ng-template>
