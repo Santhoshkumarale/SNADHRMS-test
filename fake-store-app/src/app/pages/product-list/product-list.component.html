@@ -1,0 +1,39 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Question 1</p>
+      <h1>Product list</h1>
+      <p class="lede">Products are loaded with HttpClient in ngOnInit. Open the browser console to see lifecycle hook logs.</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn ghost" (click)="loadProducts()" [disabled]="isLoading">
+        Refresh
+      </button>
+      <button type="button" class="btn primary" (click)="toggleProducts()">
+        {{ showProducts ? 'Hide Products' : 'Show Products' }}
+      </button>
+    </div>
+  </header>
+
+  <div class="legend">
+    <span class="chip low">Under $50</span>
+    <span class="chip mid">$50 – $100</span>
+    <span class="chip high">Over $100</span>
+  </div>
+
+  <div class="banner loading" *ngIf="isLoading">Loading products, please wait...</div>
+  <div class="banner error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <ng-container *ngIf="showProducts && !isLoading && !errorMessage">
+    <div class="banner empty" *ngIf="products.length === 0">
+      No products are available.
+    </div>
+
+    <div class="grid" *ngIf="products.length > 0">
+      <app-product-card
+        *ngFor="let product of products"
+        [product]="product"
+      ></app-product-card>
+    </div>
+  </ng-container>
+</section>

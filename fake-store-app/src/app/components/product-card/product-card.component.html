@@ -1,0 +1,22 @@
+<article class="card" [ngClass]="priceClass">
+  <div class="image-wrap">
+    <img [src]="product.image" [alt]="product.title" />
+  </div>
+  <div class="body">
+    <p class="category">{{ product.category }}</p>
+    <h3>{{ product.title }}</h3>
+    <p
+      class="price"
+      [ngClass]="priceClass"
+      [ngStyle]="{ color: priceColor, fontWeight: 700 }"
+    >
+      {{ product.price | currency }}
+    </p>
+    <p class="rating" *ngIf="product.rating; else noRating">
+      Rating: {{ product.rating.rate }} / 5 ({{ product.rating.count }} reviews)
+    </p>
+    <ng-template #noRating>
+      <p class="rating">Rating: not available</p>
+    </ng-template>
+  </div>
+</article>

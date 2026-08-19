@@ -1,0 +1,88 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Question 2</p>
+      <h1>Add product</h1>
+      <p class="lede">Reactive Form values become the HTTP payload sent to POST /products.</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <form class="panel form-panel" [formGroup]="productForm" (ngSubmit)="onSubmit()" novalidate>
+      <label>
+        Title
+        <input type="text" formControlName="title" />
+      </label>
+      <p class="field-error" *ngIf="(submitted || title.touched) && title.hasError('required')">
+        Title is required.
+      </p>
+      <p class="field-error" *ngIf="(submitted || title.touched) && title.hasError('minlength')">
+        Title must be at least 3 characters.
+      </p>
+
+      <label>
+        Price
+        <input type="number" formControlName="price" min="0" step="0.01" />
+      </label>
+      <p class="field-error" *ngIf="(submitted || price.touched) && price.hasError('required')">
+        Price is required.
+      </p>
+      <p class="field-error" *ngIf="(submitted || price.touched) && price.hasError('min')">
+        Price must be greater than 0.
+      </p>
+
+      <label>
+        Description
+        <textarea rows="4" formControlName="description"></textarea>
+      </label>
+      <p class="field-error" *ngIf="(submitted || description.touched) && description.hasError('required')">
+        Description is required.
+      </p>
+      <p class="field-error" *ngIf="(submitted || description.touched) && description.hasError('minlength')">
+        Description must be at least 10 characters.
+      </p>
+
+      <label>
+        Category
+        <select formControlName="category">
+          <option value="" disabled>Select a category</option>
+          <option *ngFor="let item of categories" [value]="item">{{ item }}</option>
+        </select>
+      </label>
+      <p class="field-error" *ngIf="(submitted || category.touched) && category.hasError('required')">
+        Category is required.
+      </p>
+
+      <label>
+        Image URL
+        <input type="url" formControlName="image" placeholder="https://example.com/image.jpg" />
+      </label>
+      <p class="field-error" *ngIf="(submitted || image.touched) && image.hasError('required')">
+        Image URL is required.
+      </p>
+      <p class="field-error" *ngIf="(submitted || image.touched) && image.hasError('pattern')">
+        Enter a valid image URL starting with http:// or https://.
+      </p>
+
+      <div class="banner error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+      <button type="submit" class="btn primary" [disabled]="isSubmitting">
+        {{ isSubmitting ? 'Submitting...' : 'Create product' }}
+      </button>
+    </form>
+
+    <aside class="panel">
+      <h2>Request payload</h2>
+      <pre *ngIf="payload; else noPayload">{{ payload | json }}</pre>
+      <ng-template #noPayload>
+        <p class="muted">Submit the form to build and send the payload.</p>
+      </ng-template>
+
+      <h2>API response</h2>
+      <pre *ngIf="apiResponse; else noResponse">{{ apiResponse | json }}</pre>
+      <ng-template #noResponse>
+        <p class="muted">The Fake Store API response will appear here after a successful POST.</p>
+      </ng-template>
+    </aside>
+  </div>
+</section>
