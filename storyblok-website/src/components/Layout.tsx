@@ -1,11 +1,15 @@
 import { useEffect } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
+import { easeOut } from '../animations/variants'
 import Footer from './Footer'
 import Header from './Header'
 import { hasStoryblokToken, useSiteSettings } from '../services/storyblok'
 
 export default function Layout() {
   const settings = useSiteSettings()
+  const location = useLocation()
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     if (settings.name) {
@@ -28,9 +32,22 @@ export default function Layout() {
       )}
       <Header blok={settings.header ?? undefined} siteName={settings.name} logo={settings.logo} />
       <div className="page-wrap">
-        <Outlet />
+        <motion.div
+          key={location.pathname}
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0.15 : 0.3, ease: easeOut }}
+        >
+          <Outlet />
+        </motion.div>
       </div>
-      <Footer siteName={settings.name} tagline={settings.tagline} />
+      <Footer
+        siteName={settings.name}
+        tagline={settings.tagline}
+        description={settings.description}
+        logo={settings.logo}
+        header={settings.header}
+      />
     </div>
   )
 }

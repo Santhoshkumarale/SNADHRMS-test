@@ -16,8 +16,8 @@ export default function WhyChooseUs({ blok }: Props) {
       <div className="container">
         {content.title ? <h2 className="section-title">{content.title}</h2> : null}
         <div className="feature-grid">
-          {items.map((item) => (
-            <Feature blok={item} key={item._uid} />
+          {items.map((item, index) => (
+            <Feature blok={item} index={index} key={item._uid} />
           ))}
         </div>
       </div>

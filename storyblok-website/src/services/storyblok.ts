@@ -204,7 +204,7 @@ function settingsFromStory(story: ISbStoryData, spaceName: string, headerStory?:
   return {
     name,
     tagline:
-      tagline || 'Content lives in the CMS. Components live in the frontend.',
+      tagline || `${name} helps organizations manage employees, leave, and everyday HR operations.`,
     description,
     logo,
     story,
@@ -250,7 +250,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 
     return {
       name: spaceName,
-      tagline: 'Content lives in the CMS. Components live in the frontend.',
+      tagline: `${spaceName} helps organizations manage employees, leave, and everyday HR operations.`,
       description: `${spaceName} website.`,
       story: null,
       header: null,

@@ -36,8 +36,8 @@ export default function Blog() {
             <p className="section-copy">No articles yet.</p>
           ) : (
             <div className="card-grid blog-grid">
-              {posts.map((post) => (
-                <BlogCard key={post.uuid || post.id} story={post} />
+              {posts.map((post, index) => (
+                <BlogCard key={post.uuid || post.id} story={post} index={index} />
               ))}
             </div>
           )}

@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
 import type { PageStatus } from '../types/storyblok'
+import MotionButton from './MotionButton'
 
 type Props = {
   status: PageStatus
@@ -18,9 +18,9 @@ export default function PageStatus({ status }: Props) {
     return (
       <section className="status-page">
         <p>Page not found.</p>
-        <Link to="/" className="button">
+        <MotionButton href="/" className="button">
           Back to home
-        </Link>
+        </MotionButton>
       </section>
     )
   }
@@ -28,9 +28,9 @@ export default function PageStatus({ status }: Props) {
   return (
     <section className="status-page">
       <p>Unable to load content.</p>
-      <Link to="/" className="button button-secondary">
+      <MotionButton href="/" className="button button-secondary">
         Back to home
-      </Link>
+      </MotionButton>
     </section>
   )
 }

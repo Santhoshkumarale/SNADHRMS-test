@@ -49,8 +49,8 @@ export default function Page({ blok }: Props) {
           return (
             <section className="section feature-section" key={group.items[0]._uid}>
               <div className="container feature-grid">
-                {group.items.map((item) => (
-                  <Feature blok={item} key={item._uid} />
+                {group.items.map((item, index) => (
+                  <Feature blok={item} index={index} key={item._uid} />
                 ))}
               </div>
             </section>

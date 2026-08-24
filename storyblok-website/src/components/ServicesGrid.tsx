@@ -1,6 +1,7 @@
-import { StoryblokComponent, storyblokEditable } from '@storyblok/react'
+import { storyblokEditable } from '@storyblok/react'
 import type { SbBlokData } from '@storyblok/react'
 import type { ServicesGridBlok } from '../types/storyblok'
+import ServiceCard from './ServiceCard'
 
 type Props = {
   blok: SbBlokData
@@ -15,8 +16,8 @@ export default function ServicesGrid({ blok }: Props) {
       <div className="container">
         {content.title ? <h2 className="section-title">{content.title}</h2> : null}
         <div className="card-grid">
-          {services.map((service) => (
-            <StoryblokComponent blok={service} key={service._uid} />
+          {services.map((service, index) => (
+            <ServiceCard blok={service} index={index} key={service._uid} />
           ))}
         </div>
       </div>

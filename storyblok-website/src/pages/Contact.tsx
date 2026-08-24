@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from 'react'
+import AnimatedSection from '../components/AnimatedSection'
+import MotionButton from '../components/MotionButton'
 
 type FormValues = {
   name: string
@@ -53,7 +55,7 @@ export default function Contact() {
   }
 
   return (
-    <section className="section contact-page">
+    <AnimatedSection animation="fade-up" as="section" className="section contact-page">
       <div className="container narrow">
         <p className="eyebrow">Contact</p>
         <h1 className="section-title">Tell us about your project</h1>
@@ -116,11 +118,11 @@ export default function Contact() {
             {errors.message ? <span className="field-error">{errors.message}</span> : null}
           </label>
 
-          <button type="submit" className="button">
+          <MotionButton type="submit" className="button">
             Submit
-          </button>
+          </MotionButton>
         </form>
       </div>
-    </section>
+    </AnimatedSection>
   )
 }

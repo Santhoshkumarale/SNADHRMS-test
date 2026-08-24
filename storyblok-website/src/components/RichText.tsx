@@ -1,5 +1,7 @@
 import { StoryblokRichText, storyblokEditable } from '@storyblok/react'
 import type { SbBlokData, StoryblokRichTextInput } from '@storyblok/react'
+import { motion, useReducedMotion } from 'framer-motion'
+import { fadeUp, reducedFade, viewportOnce } from '../animations/variants'
 import { cmsText, cmsValue } from '../services/storyblok'
 import type { RichTextBlok } from '../types/storyblok'
 
@@ -30,9 +32,17 @@ export default function RichText({ blok }: Props) {
   const fromString = typeof document === 'string' ? splitPlainText(document) : null
   const title = cmsText(content, 'title', 'heading', 'headline') || fromString?.title || ''
   const paragraphs = fromString?.paragraphs ?? []
+  const reduceMotion = useReducedMotion()
 
   return (
-    <section className="section richtext-section" {...storyblokEditable(blok)}>
+    <motion.section
+      className="section richtext-section"
+      variants={reduceMotion ? reducedFade : fadeUp}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportOnce}
+      {...storyblokEditable(blok)}
+    >
       <div className="container narrow">
         {title ? <h2 className="section-title">{title}</h2> : null}
         {fromString ? (
@@ -47,6 +57,6 @@ export default function RichText({ blok }: Props) {
           </div>
         ) : null}
       </div>
-    </section>
+    </motion.section>
   )
 }
