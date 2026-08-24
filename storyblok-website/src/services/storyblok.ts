@@ -12,6 +12,9 @@ const DEMO_SITE: SiteSettings = {
   story: null,
   header: null,
   headerStory: null,
+  footer: null,
+  footerStory: null,
+  linkGroupStory: null,
 }
 
 export class CmsError extends Error {
@@ -40,6 +43,7 @@ export function getAssetUrl(asset?: StoryblokAsset | string): string {
   if (!asset) return ''
   if (typeof asset === 'string') return asset
   const filename = asset.filename ?? ''
+  if (!filename.trim()) return ''
   if (filename.startsWith('//')) return `https:${filename}`
   return filename
 }
@@ -71,6 +75,12 @@ export function cmsValue(blok: Record<string, unknown>, ...names: string[]): unk
 export function cmsText(blok: Record<string, unknown>, ...names: string[]): string {
   const value = cmsValue(blok, ...names)
   return typeof value === 'string' ? value.trim() : ''
+}
+
+export function cmsBlocks(blok: Record<string, unknown>, ...names: string[]): SbBlokData[] {
+  const value = cmsValue(blok, ...names)
+  if (!Array.isArray(value)) return []
+  return value.filter((item) => item && typeof item === 'object') as SbBlokData[]
 }
 
 export function cmsHref(value: unknown): string {
@@ -132,11 +142,140 @@ function pickString(content: Record<string, unknown>, keys: string[]): string {
   return ''
 }
 
-function isHeaderComponent(content: Record<string, unknown> | undefined): boolean {
-  const name = String(content?.component ?? '')
+function componentKey(content: Record<string, unknown> | undefined): string {
+  return String(content?.component ?? '')
     .toLowerCase()
     .replace(/[\s_]/g, '')
-  return name === 'header'
+}
+
+function isHeaderComponent(content: Record<string, unknown> | undefined): boolean {
+  return componentKey(content) === 'header'
+}
+
+function isFooterComponent(content: Record<string, unknown> | undefined): boolean {
+  return componentKey(content) === 'footer'
+}
+
+function hasFooterFields(content: Record<string, unknown>): boolean {
+  return Boolean(
+    cmsValue(content, 'logo') ||
+      cmsValue(content, 'link_groups') ||
+      cmsText(content, 'contact') ||
+      cmsText(content, 'copyright') ||
+      cmsText(content, 'description'),
+  )
+}
+
+function nestedObject(content: Record<string, unknown>, ...names: string[]): Record<string, unknown> | null {
+  const nested = cmsValue(content, ...names)
+  if (Array.isArray(nested)) {
+    const match = nested.find((item) => item && typeof item === 'object') as Record<string, unknown> | undefined
+    return match ?? null
+  }
+  if (nested && typeof nested === 'object') {
+    return nested as Record<string, unknown>
+  }
+  return null
+}
+
+function replaceBlocks(blok: SbBlokData, fieldNames: string[], next: SbBlokData[]): SbBlokData {
+  const content = { ...(blok as Record<string, unknown>) }
+  const wanted = fieldNames.map((name) => name.toLowerCase().replace(/[\s_]/g, ''))
+  for (const key of Object.keys(content)) {
+    if (wanted.includes(key.toLowerCase().replace(/[\s_]/g, ''))) {
+      delete content[key]
+    }
+  }
+  content[fieldNames[0]] = next
+  return content as SbBlokData
+}
+
+function rootLinkGroup(content: Record<string, unknown>): SbBlokData | null {
+  const links = cmsBlocks(content, 'links')
+  const title = cmsText(content, 'title') || (links.length ? cmsText(content, 'label') : '')
+  if (!title && links.length === 0) return null
+
+  return {
+    _uid: `${String(content._uid || 'group')}-root-group`,
+    component: 'link_group',
+    title,
+    links,
+  } as SbBlokData
+}
+
+export function extraLinkGroups(story: ISbStoryData | null): SbBlokData[] {
+  if (!story?.content) return []
+  const content = story.content as Record<string, unknown>
+  if (isFooterComponent(content) || isHeaderComponent(content)) return []
+  const group = rootLinkGroup(content)
+  return group ? [group] : []
+}
+
+export function footerFromStory(story: ISbStoryData | null, extraGroups: SbBlokData[] = []): SbBlokData | null {
+  if (!story?.content) {
+    return extraGroups.length ? mergeFooterGroups({ component: 'footer', _uid: 'footer' } as SbBlokData, extraGroups) : null
+  }
+
+  const content = story.content as Record<string, unknown>
+  let footer: SbBlokData | null = null
+
+  if (isFooterComponent(content) || hasFooterFields(content)) {
+    footer = story.content as SbBlokData
+  } else {
+    const nested = nestedObject(content, 'footer')
+    if (nested && (isFooterComponent(nested) || hasFooterFields(nested))) {
+      footer = nested as SbBlokData
+    } else if (Array.isArray(content.body)) {
+      const fromBody = content.body.find(
+        (item) => item && typeof item === 'object' && isFooterComponent(item as Record<string, unknown>),
+      )
+      footer = (fromBody as SbBlokData | undefined) ?? null
+    }
+  }
+
+  const extras = [...extraGroups]
+  if (footer) {
+    const nestedGroups = cmsBlocks(footer as Record<string, unknown>, 'link_groups')
+    const rootGroup = rootLinkGroup(footer as Record<string, unknown>)
+    if (rootGroup && nestedGroups.length > 0) {
+      extras.unshift(rootGroup)
+    }
+  }
+
+  if (!footer && extras.length === 0) return null
+  return mergeFooterGroups(footer ?? ({ component: 'footer', _uid: 'footer' } as SbBlokData), extras)
+}
+
+function mergeFooterGroups(footer: SbBlokData, extraGroups: SbBlokData[]): SbBlokData {
+  if (extraGroups.length === 0) return footer
+
+  const existing = cmsBlocks(footer as Record<string, unknown>, 'link_groups')
+  const usedTitles = new Set(
+    existing.map((group) => cmsText(group as Record<string, unknown>, 'title', 'label').toLowerCase()).filter(Boolean),
+  )
+  const usedIds = new Set(existing.map((group) => group._uid).filter(Boolean))
+  const extras = extraGroups.filter((group) => {
+    if (usedIds.has(group._uid)) return false
+    const title = cmsText(group as Record<string, unknown>, 'title', 'label').toLowerCase()
+    if (title && usedTitles.has(title)) return false
+    return true
+  })
+
+  if (extras.length === 0) return footer
+  return replaceBlocks(footer, ['link_groups', 'LinkGroups'], [...existing, ...extras])
+}
+
+function attachFooter(
+  settings: SiteSettings,
+  footerStory?: ISbStoryData | null,
+  linkGroupStory?: ISbStoryData | null,
+): SiteSettings {
+  return {
+    ...settings,
+    footer: footerFromStory(footerStory ?? null, extraLinkGroups(linkGroupStory ?? null)),
+    footerStory: footerStory ?? null,
+    linkGroupStory: linkGroupStory ?? null,
+  }
 }
 
 export function isHttpUrl(value: string): boolean {
@@ -210,6 +349,9 @@ function settingsFromStory(story: ISbStoryData, spaceName: string, headerStory?:
     story,
     header,
     headerStory: headerStory ?? (isHeaderComponent(content) ? story : null),
+    footer: null,
+    footerStory: null,
+    linkGroupStory: null,
   }
 }
 
@@ -233,29 +375,38 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 
   try {
     const api = requireApi()
-    const [spaceResult, configStory, headerStory] = await Promise.all([
+    const [spaceResult, configStory, headerStory, footerStory, linkGroupStory] = await Promise.all([
       api.get('cdn/spaces/me'),
       getOptionalStory('config'),
       getOptionalStory('header'),
+      getOptionalStory('footer'),
+      getOptionalStory('link_group'),
     ])
     const spaceName = (spaceResult.data?.space?.name as string | undefined)?.trim() || 'Website'
 
     if (configStory) {
-      return settingsFromStory(configStory, spaceName, headerStory)
+      return attachFooter(settingsFromStory(configStory, spaceName, headerStory), footerStory, linkGroupStory)
     }
 
     if (headerStory) {
-      return settingsFromStory(headerStory, spaceName, headerStory)
+      return attachFooter(settingsFromStory(headerStory, spaceName, headerStory), footerStory, linkGroupStory)
     }
 
-    return {
-      name: spaceName,
-      tagline: `${spaceName} helps organizations manage employees, leave, and everyday HR operations.`,
-      description: `${spaceName} website.`,
-      story: null,
-      header: null,
-      headerStory: null,
-    }
+    return attachFooter(
+      {
+        name: spaceName,
+        tagline: `${spaceName} helps organizations manage employees, leave, and everyday HR operations.`,
+        description: `${spaceName} website.`,
+        story: null,
+        header: null,
+        headerStory: null,
+        footer: null,
+        footerStory: null,
+        linkGroupStory: null,
+      },
+      footerStory,
+      linkGroupStory,
+    )
   } catch (error) {
     console.error('Unable to load site settings from Storyblok space', error)
     throw new CmsError('Unable to load content.', getHttpStatus(error))
@@ -324,6 +475,9 @@ export function useSiteSettings() {
     story: null,
     header: null,
     headerStory: null,
+    footer: null,
+    footerStory: null,
+    linkGroupStory: null,
   })
 
   useEffect(() => {
@@ -347,6 +501,11 @@ export function useSiteSettings() {
   const liveStory = useStoryblokState(settings.story)
   const headerStory: ISbStoryData | null = settings.headerStory
   const liveHeader = useStoryblokState(headerStory)
+  const liveFooter = useStoryblokState(settings.footerStory)
+  const liveLinkGroup = useStoryblokState(settings.linkGroupStory)
+
+  const withLiveFooter = (base: SiteSettings): SiteSettings =>
+    attachFooter(base, liveFooter ?? settings.footerStory, liveLinkGroup ?? settings.linkGroupStory)
 
   if (liveStory?.content) {
     const next = settingsFromStory(liveStory, settings.name, liveHeader ?? settings.headerStory)
@@ -361,13 +520,13 @@ export function useSiteSettings() {
         next.name = headerDisplayName(header as Record<string, unknown>, next.name)
       }
     }
-    return next
+    return withLiveFooter(next)
   }
 
   if (liveHeader) {
     const header = headerFromStory(liveHeader)
-    if (!header) return settings
-    return {
+    if (!header) return withLiveFooter(settings)
+    return withLiveFooter({
       ...settings,
       header,
       headerStory: liveHeader,
@@ -375,10 +534,10 @@ export function useSiteSettings() {
       logo:
         (cmsValue(header as Record<string, unknown>, 'logo', 'image') as StoryblokAsset | string | undefined) ||
         settings.logo,
-    }
+    })
   }
 
-  return settings
+  return withLiveFooter(settings)
 }
 
 export function useCmsStory(slug: string | undefined) {

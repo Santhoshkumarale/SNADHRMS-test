@@ -5,9 +5,12 @@ import App from './App.tsx'
 import BlogPost from './components/BlogPost.tsx'
 import CTA from './components/CTA.tsx'
 import Feature from './components/Feature.tsx'
+import Footer from './components/Footer.tsx'
+import FooterLink from './components/FooterLink.tsx'
 import Grid from './components/Grid.tsx'
 import Header from './components/Header.tsx'
 import Hero from './components/Hero.tsx'
+import LinkGroup from './components/LinkGroup.tsx'
 import Image from './components/Image.tsx'
 import Page from './components/Page.tsx'
 import RichText from './components/RichText.tsx'
@@ -33,6 +36,14 @@ storyblokInit({
     grid: Grid,
     header: Header,
     Header: Header,
+    footer: Footer,
+    Footer: Footer,
+    link_group: LinkGroup,
+    LinkGroup: LinkGroup,
+    Title: LinkGroup,
+    footer_link: FooterLink,
+    FooterLink: FooterLink,
+    'Footer Link': FooterLink,
     feature: Feature,
     Feature: Feature,
     hero: Hero,

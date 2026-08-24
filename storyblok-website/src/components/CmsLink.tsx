@@ -12,13 +12,13 @@ export default function CmsLink({ href, className, children }: Props) {
 
   if (href.startsWith('http://') || href.startsWith('https://')) {
     return (
-      <a href={href} className={className} target="_blank" rel="noreferrer">
+      <a href={href} className={className} target="_blank" rel="noopener noreferrer">
         {children}
       </a>
     )
   }
 
-  if (href.startsWith('#')) {
+  if (href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) {
     return (
       <a href={href} className={className}>
         {children}

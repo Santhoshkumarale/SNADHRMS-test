@@ -143,6 +143,29 @@ export interface HeaderBlok extends SbBlokData {
   navigation?: SbBlokData[]
 }
 
+export interface FooterLinkBlok extends SbBlokData {
+  component: 'footer_link' | 'Footer Link'
+  label?: string
+  link?: string | Record<string, unknown>
+}
+
+export interface LinkGroupBlok extends SbBlokData {
+  component: 'link_group' | 'Title'
+  title?: string
+  label?: string
+  links?: FooterLinkBlok[]
+}
+
+export interface FooterBlok extends SbBlokData {
+  component: 'footer' | 'page'
+  logo?: StoryblokAsset
+  description?: string
+  company_name?: string
+  link_groups?: LinkGroupBlok[]
+  contact?: string
+  copyright?: string
+}
+
 export type CmsStory = ISbStoryData
 
 export type SiteSettings = {
@@ -153,4 +176,7 @@ export type SiteSettings = {
   story: ISbStoryData | null
   header: SbBlokData | null
   headerStory: ISbStoryData | null
+  footer: SbBlokData | null
+  footerStory: ISbStoryData | null
+  linkGroupStory: ISbStoryData | null
 }

@@ -41,13 +41,7 @@ export default function Layout() {
           <Outlet />
         </motion.div>
       </div>
-      <Footer
-        siteName={settings.name}
-        tagline={settings.tagline}
-        description={settings.description}
-        logo={settings.logo}
-        header={settings.header}
-      />
+      <Footer blok={settings.footer} />
     </div>
   )
 }
