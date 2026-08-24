@@ -3,6 +3,7 @@ import type { SbBlokData } from '@storyblok/react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { easeOut } from '../animations/variants'
+import { useLanguage } from '../i18n/LanguageProvider'
 import { cmsBlocks, cmsText, cmsValue, getAssetAlt, getAssetUrl } from '../services/storyblok'
 import type { FooterBlok, StoryblokAsset } from '../types/storyblok'
 import LinkGroup from './LinkGroup'
@@ -12,6 +13,7 @@ type Props = {
 }
 
 export default function Footer({ blok }: Props) {
+  const { localize } = useLanguage()
   const reduceMotion = useReducedMotion()
 
   if (!blok) return null
@@ -45,7 +47,7 @@ export default function Footer({ blok }: Props) {
         {hasBrand ? (
           <div className="footer-brand">
             {logoUrl ? (
-              <Link to="/" className="footer-logo">
+              <Link to={localize('/')} className="footer-logo">
                 <img src={logoUrl} alt={logoAlt} />
               </Link>
             ) : null}

@@ -2,12 +2,14 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { easeOut } from '../animations/variants'
+import { useLanguage } from '../i18n/LanguageProvider'
 import Footer from './Footer'
 import Header from './Header'
 import { hasStoryblokToken, useSiteSettings } from '../services/storyblok'
 
 export default function Layout() {
-  const settings = useSiteSettings()
+  const { language } = useLanguage()
+  const settings = useSiteSettings(language)
   const location = useLocation()
   const reduceMotion = useReducedMotion()
 
@@ -33,7 +35,7 @@ export default function Layout() {
       <Header blok={settings.header ?? undefined} siteName={settings.name} logo={settings.logo} />
       <div className="page-wrap">
         <motion.div
-          key={location.pathname}
+          key={`${location.pathname}:${language}`}
           initial={{ opacity: 0, y: reduceMotion ? 0 : 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0.15 : 0.3, ease: easeOut }}

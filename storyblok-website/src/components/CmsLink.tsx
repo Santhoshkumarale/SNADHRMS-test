@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import { useLanguage } from '../i18n/LanguageProvider'
 
 type Props = {
   href?: string
@@ -8,6 +9,8 @@ type Props = {
 }
 
 export default function CmsLink({ href, className, children }: Props) {
+  const { localize } = useLanguage()
+
   if (!href) return null
 
   if (href.startsWith('http://') || href.startsWith('https://')) {
@@ -27,7 +30,7 @@ export default function CmsLink({ href, className, children }: Props) {
   }
 
   return (
-    <Link to={href} className={className}>
+    <Link to={localize(href)} className={className}>
       {children}
     </Link>
   )

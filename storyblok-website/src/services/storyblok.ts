@@ -1,6 +1,7 @@
 import { getStoryblokApi, useStoryblokState } from '@storyblok/react'
 import { useEffect, useState } from 'react'
 import type { ISbStoryData, SbBlokData } from '@storyblok/react'
+import { DEFAULT_LANGUAGE } from '../i18n/language'
 import type { PageStatus, SiteSettings, StoryblokAsset } from '../types/storyblok'
 import { getDemoBlogPosts, getDemoStory } from './demoContent'
 
@@ -9,12 +10,23 @@ const DEMO_SITE: SiteSettings = {
   tagline:
     'A simple company website powered by React and Storyblok. Content lives in the CMS. Components live in the frontend.',
   description: 'Northline is a simple company website built with React, Vite, and Storyblok CMS.',
+  languageCodes: ['es', 'de'],
   story: null,
   header: null,
   headerStory: null,
   footer: null,
   footerStory: null,
   linkGroupStory: null,
+}
+
+type StoryQuery = {
+  version: 'draft' | 'published'
+  resolve_links: 'url'
+  language?: string
+  fallback_lang?: string
+  starts_with?: string
+  is_startpage?: boolean
+  sort_by?: string
 }
 
 export class CmsError extends Error {
@@ -37,6 +49,41 @@ export function getStoryVersion(): 'draft' | 'published' {
   }
 
   return import.meta.env.DEV ? 'draft' : 'published'
+}
+
+export function storyQuery(language = DEFAULT_LANGUAGE): StoryQuery {
+  const query: StoryQuery = {
+    version: getStoryVersion(),
+    resolve_links: 'url',
+  }
+
+  if (language) {
+    query.language = language
+    query.fallback_lang = 'default'
+  }
+
+  return query
+}
+
+export async function loadSpaceLanguages(): Promise<string[]> {
+  if (!hasStoryblokToken()) {
+    return DEMO_SITE.languageCodes
+  }
+
+  try {
+    const api = requireApi()
+    const { data } = await api.get('cdn/spaces/me', {
+      version: getStoryVersion(),
+    })
+    const codes = data?.space?.language_codes
+    if (!Array.isArray(codes)) return []
+    return codes
+      .map((code: unknown) => String(code).trim().toLowerCase())
+      .filter(Boolean)
+  } catch (error) {
+    console.error('Unable to load Storyblok languages', error)
+    return []
+  }
 }
 
 export function getAssetUrl(asset?: StoryblokAsset | string): string {
@@ -101,11 +148,12 @@ export function cmsHref(value: unknown): string {
   return `/${slug}`
 }
 
-export function formatDate(value?: string): string {
+export function formatDate(value?: string, language = DEFAULT_LANGUAGE): string {
   if (!value) return ''
   const parsed = new Date(value.replace(' ', 'T'))
   if (Number.isNaN(parsed.getTime())) return value
-  return parsed.toLocaleDateString('en-US', {
+  const locale = language || 'en'
+  return parsed.toLocaleDateString(locale, {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
@@ -346,6 +394,7 @@ function settingsFromStory(story: ISbStoryData, spaceName: string, headerStory?:
       tagline || `${name} helps organizations manage employees, leave, and everyday HR operations.`,
     description,
     logo,
+    languageCodes: [],
     story,
     header,
     headerStory: headerStory ?? (isHeaderComponent(content) ? story : null),
@@ -355,20 +404,17 @@ function settingsFromStory(story: ISbStoryData, spaceName: string, headerStory?:
   }
 }
 
-async function getOptionalStory(slug: string): Promise<ISbStoryData | null> {
+async function getOptionalStory(slug: string, language = DEFAULT_LANGUAGE): Promise<ISbStoryData | null> {
   try {
     const api = requireApi()
-    const { data } = await api.get(`cdn/stories/${slug}`, {
-      version: getStoryVersion(),
-      resolve_links: 'url',
-    })
+    const { data } = await api.get(`cdn/stories/${slug}`, storyQuery(language))
     return data.story ?? null
   } catch {
     return null
   }
 }
 
-export async function getSiteSettings(): Promise<SiteSettings> {
+export async function getSiteSettings(language = DEFAULT_LANGUAGE): Promise<SiteSettings> {
   if (!hasStoryblokToken()) {
     return DEMO_SITE
   }
@@ -376,36 +422,49 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   try {
     const api = requireApi()
     const [spaceResult, configStory, headerStory, footerStory, linkGroupStory] = await Promise.all([
-      api.get('cdn/spaces/me'),
-      getOptionalStory('config'),
-      getOptionalStory('header'),
-      getOptionalStory('footer'),
-      getOptionalStory('link_group'),
+      api.get('cdn/spaces/me', { version: getStoryVersion() }),
+      getOptionalStory('config', language),
+      getOptionalStory('header', language),
+      getOptionalStory('footer', language),
+      getOptionalStory('link_group', language),
     ])
     const spaceName = (spaceResult.data?.space?.name as string | undefined)?.trim() || 'Website'
+    const languageCodes = Array.isArray(spaceResult.data?.space?.language_codes)
+      ? spaceResult.data.space.language_codes
+          .map((code: unknown) => String(code).trim().toLowerCase())
+          .filter(Boolean)
+      : []
+
+    const withCodes = (settings: SiteSettings): SiteSettings => ({
+      ...settings,
+      languageCodes,
+    })
 
     if (configStory) {
-      return attachFooter(settingsFromStory(configStory, spaceName, headerStory), footerStory, linkGroupStory)
+      return withCodes(attachFooter(settingsFromStory(configStory, spaceName, headerStory), footerStory, linkGroupStory))
     }
 
     if (headerStory) {
-      return attachFooter(settingsFromStory(headerStory, spaceName, headerStory), footerStory, linkGroupStory)
+      return withCodes(attachFooter(settingsFromStory(headerStory, spaceName, headerStory), footerStory, linkGroupStory))
     }
 
-    return attachFooter(
-      {
-        name: spaceName,
-        tagline: `${spaceName} helps organizations manage employees, leave, and everyday HR operations.`,
-        description: `${spaceName} website.`,
-        story: null,
-        header: null,
-        headerStory: null,
-        footer: null,
-        footerStory: null,
-        linkGroupStory: null,
-      },
-      footerStory,
-      linkGroupStory,
+    return withCodes(
+      attachFooter(
+        {
+          name: spaceName,
+          tagline: `${spaceName} helps organizations manage employees, leave, and everyday HR operations.`,
+          description: `${spaceName} website.`,
+          languageCodes,
+          story: null,
+          header: null,
+          headerStory: null,
+          footer: null,
+          footerStory: null,
+          linkGroupStory: null,
+        },
+        footerStory,
+        linkGroupStory,
+      ),
     )
   } catch (error) {
     console.error('Unable to load site settings from Storyblok space', error)
@@ -413,7 +472,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   }
 }
 
-export async function getStory(slug: string): Promise<ISbStoryData> {
+export async function getStory(slug: string, language = DEFAULT_LANGUAGE): Promise<ISbStoryData> {
   const normalized = slug.replace(/^\/+|\/+$/g, '')
 
   if (!hasStoryblokToken()) {
@@ -424,10 +483,7 @@ export async function getStory(slug: string): Promise<ISbStoryData> {
 
   try {
     const api = requireApi()
-    const { data } = await api.get(`cdn/stories/${normalized}`, {
-      version: getStoryVersion(),
-      resolve_links: 'url',
-    })
+    const { data } = await api.get(`cdn/stories/${normalized}`, storyQuery(language))
     return data.story
   } catch (error) {
     console.error(`Unable to load story "${normalized}"`, error)
@@ -435,7 +491,7 @@ export async function getStory(slug: string): Promise<ISbStoryData> {
   }
 }
 
-export async function getBlogPosts(): Promise<ISbStoryData[]> {
+export async function getBlogPosts(language = DEFAULT_LANGUAGE): Promise<ISbStoryData[]> {
   if (!hasStoryblokToken()) {
     return getDemoBlogPosts()
   }
@@ -443,7 +499,7 @@ export async function getBlogPosts(): Promise<ISbStoryData[]> {
   try {
     const api = requireApi()
     const { data } = await api.get('cdn/stories', {
-      version: getStoryVersion(),
+      ...storyQuery(language),
       starts_with: 'blog/',
       is_startpage: false,
       sort_by: 'content.publishedDate:desc',
@@ -455,23 +511,24 @@ export async function getBlogPosts(): Promise<ISbStoryData[]> {
   }
 }
 
-export async function getBlogPost(slug: string): Promise<ISbStoryData> {
+export async function getBlogPost(slug: string, language = DEFAULT_LANGUAGE): Promise<ISbStoryData> {
   const cleaned = slug.replace(/^\/+|\/+$/g, '')
   try {
-    return await getStory(`blog/${cleaned}`)
+    return await getStory(`blog/${cleaned}`, language)
   } catch (error) {
     if (statusFromError(error) === 'notfound') {
-      return getStory(cleaned)
+      return getStory(cleaned, language)
     }
     throw error
   }
 }
 
-export function useSiteSettings() {
+export function useSiteSettings(language = DEFAULT_LANGUAGE) {
   const [settings, setSettings] = useState<SiteSettings>({
     name: hasStoryblokToken() ? '' : DEMO_SITE.name,
     tagline: hasStoryblokToken() ? '' : DEMO_SITE.tagline,
     description: hasStoryblokToken() ? '' : DEMO_SITE.description,
+    languageCodes: hasStoryblokToken() ? [] : DEMO_SITE.languageCodes,
     story: null,
     header: null,
     headerStory: null,
@@ -483,7 +540,7 @@ export function useSiteSettings() {
   useEffect(() => {
     let cancelled = false
 
-    getSiteSettings()
+    getSiteSettings(language)
       .then((result) => {
         if (cancelled) return
         setSettings(result)
@@ -496,7 +553,7 @@ export function useSiteSettings() {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [language])
 
   const liveStory = useStoryblokState(settings.story)
   const headerStory: ISbStoryData | null = settings.headerStory
@@ -509,6 +566,7 @@ export function useSiteSettings() {
 
   if (liveStory?.content) {
     const next = settingsFromStory(liveStory, settings.name, liveHeader ?? settings.headerStory)
+    next.languageCodes = settings.languageCodes
     if (liveHeader) {
       const header = headerFromStory(liveHeader)
       if (header) {
@@ -540,7 +598,7 @@ export function useSiteSettings() {
   return withLiveFooter(settings)
 }
 
-export function useCmsStory(slug: string | undefined) {
+export function useCmsStory(slug: string | undefined, language = DEFAULT_LANGUAGE) {
   const [story, setStory] = useState<ISbStoryData | null>(null)
   const [status, setStatus] = useState<PageStatus>('loading')
 
@@ -554,7 +612,7 @@ export function useCmsStory(slug: string | undefined) {
     let cancelled = false
     setStatus('loading')
 
-    getStory(slug)
+    getStory(slug, language)
       .then((result) => {
         if (cancelled) return
         setStory(result)
@@ -569,13 +627,13 @@ export function useCmsStory(slug: string | undefined) {
     return () => {
       cancelled = true
     }
-  }, [slug])
+  }, [slug, language])
 
   const liveStory = useStoryblokState(story)
   return { story: liveStory ?? story, status }
 }
 
-export function useBlogPosts() {
+export function useBlogPosts(language = DEFAULT_LANGUAGE) {
   const [posts, setPosts] = useState<ISbStoryData[]>([])
   const [status, setStatus] = useState<PageStatus>('loading')
 
@@ -583,7 +641,7 @@ export function useBlogPosts() {
     let cancelled = false
     setStatus('loading')
 
-    getBlogPosts()
+    getBlogPosts(language)
       .then((result) => {
         if (cancelled) return
         setPosts(result)
@@ -598,12 +656,12 @@ export function useBlogPosts() {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [language])
 
   return { posts, status }
 }
 
-export function useBlogPost(slug: string | undefined) {
+export function useBlogPost(slug: string | undefined, language = DEFAULT_LANGUAGE) {
   const [story, setStory] = useState<ISbStoryData | null>(null)
   const [status, setStatus] = useState<PageStatus>('loading')
 
@@ -617,7 +675,7 @@ export function useBlogPost(slug: string | undefined) {
     let cancelled = false
     setStatus('loading')
 
-    getBlogPost(slug)
+    getBlogPost(slug, language)
       .then((result) => {
         if (cancelled) return
         setStory(result)
@@ -632,7 +690,7 @@ export function useBlogPost(slug: string | undefined) {
     return () => {
       cancelled = true
     }
-  }, [slug])
+  }, [slug, language])
 
   const liveStory = useStoryblokState(story)
   return { story: liveStory ?? story, status }

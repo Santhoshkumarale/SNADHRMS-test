@@ -173,6 +173,7 @@ export type SiteSettings = {
   tagline: string
   description: string
   logo?: StoryblokAsset | string
+  languageCodes: string[]
   story: ISbStoryData | null
   header: SbBlokData | null
   headerStory: ISbStoryData | null

@@ -171,14 +171,25 @@ npm run preview
 npm run lint
 ```
 
+## Languages
+
+The app reads `language_codes` from Storyblok (`cdn/spaces/me`). Default content has no prefix; additional languages use URL prefixes:
+
+| Language | URL example |
+| --- | --- |
+| Default (EN) | `/about` |
+| Spanish | `/es/about` |
+| German | `/de/about` |
+
+Story fetches pass `language=es` / `language=de` to the CDN API. Translate stories in the Storyblok editor for each field.
+
+Use the **EN / ES / DE** control in the header to switch.
+
 ## Routes
 
-- `/`
-- `/about`
-- `/services`
-- `/blog`
-- `/blog/:slug`
-- `/contact`
+- `/` and `/es`, `/de`
+- `/about`, `/es/about`, `/de/about`
+- `/services`, `/blog`, `/blog/:slug`, `/contact` (same language prefixes)
 - any other path shows a 404 page
 
 ## Storyblok Visual Editor

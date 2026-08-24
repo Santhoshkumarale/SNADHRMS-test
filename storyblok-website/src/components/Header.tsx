@@ -4,9 +4,11 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { storyblokEditable } from '@storyblok/react'
 import type { SbBlokData } from '@storyblok/react'
 import { easeOut, navItem, navStagger } from '../animations/variants'
+import { useLanguage } from '../i18n/LanguageProvider'
 import { linksFromBlok, splitContactLink } from '../navigation'
 import { cmsText, cmsValue, getAssetAlt, getAssetUrl, isHttpUrl } from '../services/storyblok'
 import type { HeaderBlok, StoryblokAsset } from '../types/storyblok'
+import LanguageSwitcher from './LanguageSwitcher'
 import MotionButton from './MotionButton'
 
 type Props = {
@@ -16,6 +18,7 @@ type Props = {
 }
 
 export default function Header({ blok, siteName = '', logo }: Props) {
+  const { localize } = useLanguage()
   const content = (blok ?? {}) as HeaderBlok & Record<string, unknown>
   const rawName = cmsText(
     content,
@@ -66,7 +69,7 @@ export default function Header({ blok, siteName = '', logo }: Props) {
         animate={{ y: 0 }}
         transition={{ duration: reduceMotion ? 0.2 : 0.55, ease: easeOut }}
       >
-        <NavLink to="/" className="logo" onClick={() => setOpen(false)}>
+        <NavLink to={localize('/')} className="logo" onClick={() => setOpen(false)}>
           <motion.span
             className="logo-anim"
             initial={{ opacity: 0, scale: reduceMotion ? 1 : 0.96 }}
@@ -105,25 +108,30 @@ export default function Header({ blok, siteName = '', logo }: Props) {
             initial={reduceMotion ? false : 'hidden'}
             animate="visible"
           >
-            {menu.map((link) => (
-              <motion.span
-                key={`${link.to}-${link.label}`}
-                className="nav-item"
-                variants={reduceMotion ? undefined : navItem}
-                whileHover={reduceMotion ? undefined : { y: -2 }}
-                transition={{ duration: 0.2 }}
-              >
-                <NavLink
-                  to={link.to}
-                  className={({ isActive }) => (isActive ? 'nav-link is-active' : 'nav-link')}
-                  onClick={() => setOpen(false)}
-                  end={link.to === '/'}
+            {menu.map((link) => {
+              const to = localize(link.to)
+              return (
+                <motion.span
+                  key={`${to}-${link.label}`}
+                  className="nav-item"
+                  variants={reduceMotion ? undefined : navItem}
+                  whileHover={reduceMotion ? undefined : { y: -2 }}
+                  transition={{ duration: 0.2 }}
                 >
-                  {link.label}
-                </NavLink>
-              </motion.span>
-            ))}
+                  <NavLink
+                    to={to}
+                    className={({ isActive }) => (isActive ? 'nav-link is-active' : 'nav-link')}
+                    onClick={() => setOpen(false)}
+                    end={link.to === '/'}
+                  >
+                    {link.label}
+                  </NavLink>
+                </motion.span>
+              )
+            })}
           </motion.nav>
+
+          <LanguageSwitcher />
 
           <MotionButton href={contact.to} className="button header-cta">
             {contact.label === 'Contact' ? 'Contact us' : contact.label}

@@ -1,6 +1,7 @@
 import { StoryblokRichText, storyblokEditable } from '@storyblok/react'
 import type { SbBlokData, StoryblokRichTextInput } from '@storyblok/react'
 import { Link } from 'react-router-dom'
+import { useLanguage } from '../i18n/LanguageProvider'
 import { formatDate, getAssetAlt, getAssetUrl } from '../services/storyblok'
 import type { BlogPostBlok, StoryblokAsset } from '../types/storyblok'
 
@@ -9,16 +10,17 @@ type Props = {
 }
 
 export default function BlogPost({ blok }: Props) {
+  const { language, localize } = useLanguage()
   const content = blok as BlogPostBlok
   const imageUrl = getAssetUrl(content.featuredImage as StoryblokAsset | undefined)
   const imageAlt = getAssetAlt(content.featuredImage as StoryblokAsset | undefined, content.title ?? 'Article')
-  const date = formatDate(content.publishedDate)
+  const date = formatDate(content.publishedDate, language)
   const richText = content.content
 
   return (
     <article className="blog-details" {...storyblokEditable(blok)}>
       <div className="container narrow">
-        <Link to="/blog" className="text-link back-link">
+        <Link to={localize('/blog')} className="text-link back-link">
           All articles
         </Link>
         {content.category ? <p className="eyebrow">{content.category}</p> : null}

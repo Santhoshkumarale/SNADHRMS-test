@@ -228,6 +228,40 @@ textarea {
   white-space: nowrap;
 }
 
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.language-option {
+  min-width: 40px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--navy-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.language-option:hover {
+  color: var(--navy);
+}
+
+.language-option.is-active {
+  background: var(--navy);
+  color: #5eead4;
+}
+
 .menu-toggle {
   display: none;
   width: 44px;
@@ -862,6 +896,11 @@ textarea {
   }
 
   .header-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .language-switcher {
     width: 100%;
     justify-content: center;
   }

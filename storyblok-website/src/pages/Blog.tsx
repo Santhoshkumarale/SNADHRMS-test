@@ -1,11 +1,13 @@
 import { StoryblokComponent } from '@storyblok/react'
 import BlogCard from '../components/BlogCard'
 import PageStatus from '../components/PageStatus'
+import { useLanguage } from '../i18n/LanguageProvider'
 import { useBlogPosts, useCmsStory } from '../services/storyblok'
 
 export default function Blog() {
-  const { story, status } = useCmsStory('blog')
-  const { posts, status: postsStatus } = useBlogPosts()
+  const { language } = useLanguage()
+  const { story, status } = useCmsStory('blog', language)
+  const { posts, status: postsStatus } = useBlogPosts(language)
 
   if (status === 'loading' || postsStatus === 'loading') {
     return <PageStatus status="loading" />
