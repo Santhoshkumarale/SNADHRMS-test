@@ -6,5 +6,10 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
+    cors: true,
+    headers: {
+      'Content-Security-Policy':
+        "frame-ancestors 'self' https://app.storyblok.com https://*.storyblok.com https://plugin-os.storyblok.com",
+    },
   },
 })

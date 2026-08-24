@@ -1,17 +1,19 @@
 import { Link } from 'react-router-dom'
 
-export default function Footer() {
+type Props = {
+  siteName: string
+  tagline: string
+}
+
+export default function Footer({ siteName, tagline }: Props) {
   const year = new Date().getFullYear()
 
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
         <div>
-          <p className="footer-name">Northline</p>
-          <p className="footer-copy">
-            A simple company website powered by React and Storyblok. Content lives in the CMS.
-            Components live in the frontend.
-          </p>
+          {siteName ? <p className="footer-name">{siteName}</p> : null}
+          {tagline ? <p className="footer-copy">{tagline}</p> : null}
         </div>
         <div>
           <p className="footer-heading">Pages</p>
@@ -25,7 +27,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <p>© {year} Northline. All rights reserved.</p>
+        <p>© {year} {siteName || 'Website'}. All rights reserved.</p>
       </div>
     </footer>
   )

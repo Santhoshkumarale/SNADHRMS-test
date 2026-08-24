@@ -20,11 +20,18 @@ export interface PageBlok extends SbBlokData {
 export interface HeroBlok extends SbBlokData {
   component: 'hero'
   title?: string
+  heading?: string
+  hero?: string
   subtitle?: string
+  sub_heading?: string
+  subHeading?: string
   description?: string
   image?: StoryblokAsset
   buttonText?: string
-  buttonLink?: string
+  button_text?: string
+  buttonLink?: string | Record<string, unknown>
+  button_link?: string | Record<string, unknown>
+  link?: string | Record<string, unknown>
 }
 
 export interface ServiceBlok extends SbBlokData {
@@ -82,10 +89,36 @@ export interface TextSectionBlok extends SbBlokData {
   description?: string
 }
 
+export interface TeaserBlok extends SbBlokData {
+  component: 'teaser'
+  headline?: string
+}
+
 export interface FeatureBlok extends SbBlokData {
   component: 'feature'
+  name?: string
   title?: string
   description?: string
+  image?: StoryblokAsset
+  icon?: StoryblokAsset
+}
+
+export interface RichTextBlok extends SbBlokData {
+  component: 'richtext' | 'rich_text'
+  title?: string
+  heading?: string
+  content?: object | string
+  text?: object | string
+  body?: object | string
+}
+
+export interface ImageBlok extends SbBlokData {
+  component: 'image'
+  image?: StoryblokAsset
+  asset?: StoryblokAsset
+  caption?: string
+  alt?: string
+  title?: string
 }
 
 export interface WhyChooseUsBlok extends SbBlokData {
@@ -94,4 +127,30 @@ export interface WhyChooseUsBlok extends SbBlokData {
   items?: FeatureBlok[]
 }
 
+export interface HeaderBlok extends SbBlokData {
+  component: 'header'
+  site_name?: string
+  siteName?: string
+  website_name?: string
+  websiteName?: string
+  title?: string
+  name?: string
+  logo?: StoryblokAsset
+  image?: StoryblokAsset
+  nav_items?: SbBlokData[]
+  navItems?: SbBlokData[]
+  links?: SbBlokData[]
+  navigation?: SbBlokData[]
+}
+
 export type CmsStory = ISbStoryData
+
+export type SiteSettings = {
+  name: string
+  tagline: string
+  description: string
+  logo?: StoryblokAsset | string
+  story: ISbStoryData | null
+  header: SbBlokData | null
+  headerStory: ISbStoryData | null
+}

@@ -146,6 +146,13 @@ textarea {
   color: #5eead4;
 }
 
+.logo-image {
+  height: 44px;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+}
+
 .site-nav {
   display: flex;
   gap: 8px;
@@ -196,13 +203,16 @@ textarea {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-.hero,
+.hero {
+  padding: 56px 0 36px;
+}
+
 .section,
 .cta,
 .blog-details,
 .contact-page,
 .status-page {
-  padding: 72px 0;
+  padding: 48px 0;
 }
 
 .hero-grid,
@@ -214,8 +224,24 @@ textarea {
 }
 
 .hero-grid {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: stretch;
+  gap: 48px;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero-copy .lede {
+  margin-bottom: 8px;
+}
+
+.hero-copy .button {
+  margin-top: 24px;
+  align-self: flex-start;
 }
 
 .eyebrow {
@@ -259,7 +285,15 @@ textarea {
 }
 
 .hero-media {
-  min-height: 360px;
+  position: relative;
+  min-height: 340px;
+  align-self: stretch;
+}
+
+.hero-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 
 .section-title {
@@ -273,6 +307,17 @@ textarea {
 
 .card-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.feature-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.feature-card {
+  min-height: 100%;
 }
 
 .team-grid,
@@ -424,13 +469,24 @@ textarea {
 
 .richtext {
   color: var(--navy-soft);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.richtext-section .section-title {
+  margin-bottom: 20px;
 }
 
 .richtext p,
 .richtext ul,
 .richtext ol {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
+}
+
+.richtext p:last-child,
+.richtext ul:last-child,
+.richtext ol:last-child {
+  margin-bottom: 0;
 }
 
 .richtext h2,
@@ -441,6 +497,33 @@ textarea {
 .richtext a {
   color: var(--teal-dark);
   text-decoration: underline;
+}
+
+.feature-section {
+  padding-top: 24px;
+}
+
+.cms-image {
+  padding-top: 24px;
+}
+
+.cms-image-frame {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #d9e2ec;
+  aspect-ratio: 16 / 9;
+}
+
+.cms-image-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cms-image-caption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 .contact-form {
@@ -526,7 +609,8 @@ textarea {
 
 @media (max-width: 1024px) {
   .team-grid,
-  .blog-grid {
+  .blog-grid,
+  .feature-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -552,18 +636,22 @@ textarea {
     display: flex;
   }
 
-  .hero,
+  .hero {
+    padding: 36px 0 24px;
+  }
+
   .section,
   .cta,
   .blog-details,
   .contact-page,
   .status-page {
-    padding: 48px 0;
+    padding: 36px 0;
   }
 
   .hero-grid,
   .card-grid,
   .why-grid,
+  .feature-grid,
   .team-grid,
   .blog-grid,
   .footer-grid {
